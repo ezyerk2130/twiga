@@ -7,7 +7,7 @@ and [mock WhatsApp setup](MOCK_WHATSAPP_GETTING_STARTED.md) for local interactio
 ## Runtime
 
 Conversation summaries require the locked `tokenizers` dependency and both pinned
-artifacts in `app/assets/tokenizers/`; see their [sources and licenses](../../app/assets/tokenizers/README.md).
+gzip artifacts in `app/assets/tokenizers/`; see their [sources and licenses](../../app/assets/tokenizers/README.md).
 The supported provider is Together, with `zai-org/GLM-5.3-Flash` and
 `deepseek-ai/DeepSeek-V4.1-Flash` as supported primary/fallback models. Other
 provider/model mappings fail explicitly. The runtime counts every complete stored

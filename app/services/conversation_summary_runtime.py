@@ -1,5 +1,6 @@
 """Pinned, pool-wide summary count basis for the Together model pool."""
 
+import gzip
 import hashlib
 from functools import lru_cache
 
@@ -16,11 +17,11 @@ from app.utils.paths import paths
 
 TOKENIZERS = {
     "zai-org/GLM-5.3-Flash": (
-        "glm_5_3_flash.json",
+        "glm_5_3_flash.json.gz",
         "19e773648cb4e65de8660ea6365e10acca112d42a854923df93db4a6f333a82d",
     ),
     "deepseek-ai/DeepSeek-V4.1-Flash": (
-        "deepseek_v4_1_flash.json",
+        "deepseek_v4_1_flash.json.gz",
         "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
     ),
 }
@@ -29,7 +30,13 @@ TOKENIZERS = {
 @lru_cache(maxsize=2)
 def _load_tokenizer(model: str) -> Tokenizer:
     filename, digest = TOKENIZERS[model]
-    data = (paths.ASSETS / "tokenizers" / filename).read_bytes()
+    compressed = (paths.ASSETS / "tokenizers" / filename).read_bytes()
+    try:
+        data = gzip.decompress(compressed)
+    except OSError as error:
+        raise SummaryError(
+            f"Summary tokenizer could not be decompressed for {model}"
+        ) from error
     if hashlib.sha256(data).hexdigest() != digest:
         raise SummaryError(f"Summary tokenizer digest mismatch for {model}")
     return Tokenizer.from_str(data.decode("utf-8"))

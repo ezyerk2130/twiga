@@ -38,7 +38,7 @@ Ili kuanza kuchangia kwenye Twiga, fuata hatua hizi:
 
 ## Faili kubwa zilizotengenezwa
 
-Kwa faili kubwa zilizotengenezwa, kama tokenizer JSON, ongeza njia zake wazi katika `.gitattributes` ya mzizi kwa `-diff linguist-generated=true` ili kuzuia hesabu ya mistari ya Git na kuficha diff kwenye GitHub kwa chaguo-msingi.
+Hifadhi faili kubwa zilizotengenezwa, kama tokenizer JSON, zikiwa zimebanwa kwa gzip (`*.json.gz`) na uweke njia hizo katika `.gitattributes` ya mzizi kwa `binary linguist-generated=true`. GitHub itazichukulia kama faili za binary zenye mistari sifuri. Usijumuishe JSON isiyobanwa kwenye commit.
 
 ## Muundo wa Msimbo na Ukaguzi
 

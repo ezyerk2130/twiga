@@ -6,7 +6,7 @@ Twiga huhifadhi historia iliyofupishwa kando na ujumbe asilia. Tazama
 ## Runtime
 
 Runtime inahitaji utegemezi wa `tokenizers` uliowekwa kwenye lock na faili zote
-mbili zilizofungwa kwa toleo maalum katika `app/assets/tokenizers/`; tazama
+mbili za gzip zilizofungwa kwa toleo maalum katika `app/assets/tokenizers/`; tazama
 [vyanzo na leseni](../../app/assets/tokenizers/README.md). Provider inayotumika ni
 Together, kwa model ya msingi `zai-org/GLM-5.3-Flash` na fallback
 `deepseek-ai/DeepSeek-V4.1-Flash`. Michanganyiko mingine hukataliwa. Runtime
