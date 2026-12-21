@@ -1,5 +1,6 @@
 """Real, pinned model tokenizers and pool configuration validation."""
 
+import gzip
 from types import SimpleNamespace
 
 import pytest
@@ -69,11 +70,25 @@ def test_unsupported_provider_rejected(monkeypatch):
 def test_tokenizer_digest_rejects_changed_artifact(monkeypatch, tmp_path):
     (tmp_path / "tokenizers").mkdir()
     model = next(iter(runtime.TOKENIZERS))
-    (tmp_path / "tokenizers" / runtime.TOKENIZERS[model][0]).write_text("{}")
+    (tmp_path / "tokenizers" / runtime.TOKENIZERS[model][0]).write_bytes(
+        gzip.compress(b"{}")
+    )
     with monkeypatch.context() as patch:
         patch.setattr(runtime, "paths", SimpleNamespace(ASSETS=tmp_path))
         runtime._load_tokenizer.cache_clear()
         with pytest.raises(runtime.SummaryError, match="digest"):
+            runtime._load_tokenizer(model)
+    runtime._load_tokenizer.cache_clear()
+
+
+def test_tokenizer_rejects_invalid_gzip(monkeypatch, tmp_path):
+    (tmp_path / "tokenizers").mkdir()
+    model = next(iter(runtime.TOKENIZERS))
+    (tmp_path / "tokenizers" / runtime.TOKENIZERS[model][0]).write_bytes(b"not-gzip")
+    with monkeypatch.context() as patch:
+        patch.setattr(runtime, "paths", SimpleNamespace(ASSETS=tmp_path))
+        runtime._load_tokenizer.cache_clear()
+        with pytest.raises(runtime.SummaryError, match="decompressed"):
             runtime._load_tokenizer(model)
     runtime._load_tokenizer.cache_clear()
 

@@ -38,7 +38,7 @@ To start contributing to Twiga, follow these steps:
 
 ## Large Generated Assets
 
-For large generated assets such as tokenizer JSON files, add explicit paths to the root `.gitattributes` with `-diff linguist-generated=true` to suppress Git line counts and hide GitHub diffs by default.
+Keep large generated assets such as tokenizer JSON files versioned as gzip-compressed binaries (`*.json.gz`) and mark those paths in the root `.gitattributes` with `binary linguist-generated=true`. GitHub then treats them as binary files with zero text-line changes. Do not commit the uncompressed JSON.
 
 ## Code Formatting and Linting
 

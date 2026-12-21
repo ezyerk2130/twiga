@@ -185,5 +185,7 @@ scripts/assets/books/
 # Downloaded assets
 /scripts/assets/sample_data/chunks_gemini.json
 /scripts/assets/sample_data/data.yaml
+
+# Uncompressed tokenizer JSON is generated locally from the versioned gzip files.
 /app/assets/tokenizers/glm_5_3_flash.json
 /app/assets/tokenizers/deepseek_v4_1_flash.json
